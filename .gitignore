@@ -1,0 +1,5 @@
+__pycache__/
+narrator_audio_cache/
+narrator_daemon.log
+.env
+.DS_Store
