@@ -138,9 +138,9 @@ class NarratorAI:
         print(f"[NARRATOR AI] Syncing profile ({direction})...")
         
         if direction == 'push':
-            cmd = f"sshpass -p '{server_pass}' scp -o StrictHostKeyChecking=no {local_path} {server_user}@{server_ip}:{remote_path}"
+            cmd = f"sshpass -p '{server_pass}' scp -o StrictHostKeyChecking=no -o ConnectTimeout=5 {local_path} {server_user}@{server_ip}:{remote_path}"
         else: # pull
-            cmd = f"sshpass -p '{server_pass}' scp -o StrictHostKeyChecking=no {server_user}@{server_ip}:{remote_path} {local_path}"
+            cmd = f"sshpass -p '{server_pass}' scp -o StrictHostKeyChecking=no -o ConnectTimeout=5 {server_user}@{server_ip}:{remote_path} {local_path}"
             
         ret = os.system(cmd)
         if ret == 0:
